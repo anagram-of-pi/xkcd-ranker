@@ -1,0 +1,11 @@
+/var/log/xkcd-ranker/critical.log {
+    weekly
+    maxsize 50M
+    rotate 12
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+    su xkcd xkcd
+}

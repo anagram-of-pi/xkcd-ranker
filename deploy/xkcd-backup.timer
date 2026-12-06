@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily xkcd-ranker database backup
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+RandomizedDelaySec=15min
+Persistent=true
+Unit=xkcd-backup.service
+
+[Install]
+WantedBy=timers.target

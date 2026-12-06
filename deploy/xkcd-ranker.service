@@ -1,0 +1,26 @@
+[Unit]
+Description=xkcd-ranker web service
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=xkcd
+Group=xkcd
+WorkingDirectory=/opt/xkcd-ranker
+ExecStart=/opt/xkcd-ranker/xkcd-ranker serve -config /etc/xkcd-ranker/config.json
+Environment=GOMAXPROCS=2
+Restart=always
+RestartSec=3
+TimeoutStopSec=15
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/xkcd-ranker /var/log/xkcd-ranker
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

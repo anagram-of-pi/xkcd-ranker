@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>xkcd ranker</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/app.js" defer></script>
+</head>
+<body>
+  <main id="app">
+    <header class="site-header">
+      <h1>xkcd ranker</h1>
+      <p>Pick the comic you like more.</p>
+    </header>
+
+    <section id="matchup" class="matchup" aria-live="polite">
+      <figure id="comic1" class="comic-card" data-comic-id="">
+        <a id="comic1-link" href="https://xkcd.com/" target="_blank" rel="noopener">
+          <img id="comic1-img" alt="">
+        </a>
+        <figcaption>
+          <h2 id="comic1-title"></h2>
+          <p id="comic1-alt" class="comic-alt"></p>
+        </figcaption>
+        <div class="comic-actions">
+          <button id="comic1-vote" class="vote-button" type="button">This one</button>
+          <a id="comic1-explain" href="https://www.explainxkcd.com/" target="_blank" rel="noopener">Explain</a>
+        </div>
+      </figure>
+
+      <figure id="comic2" class="comic-card" data-comic-id="">
+        <a id="comic2-link" href="https://xkcd.com/" target="_blank" rel="noopener">
+          <img id="comic2-img" alt="">
+        </a>
+        <figcaption>
+          <h2 id="comic2-title"></h2>
+          <p id="comic2-alt" class="comic-alt"></p>
+        </figcaption>
+        <div class="comic-actions">
+          <button id="comic2-vote" class="vote-button" type="button">This one</button>
+          <a id="comic2-explain" href="https://www.explainxkcd.com/" target="_blank" rel="noopener">Explain</a>
+        </div>
+      </figure>
+    </section>
+
+    <p id="status" class="status" role="status"></p>
+
+    <footer class="site-footer">
+      <p>
+        Comics from <a href="https://xkcd.com/">xkcd</a>,
+        licensed <a href="https://xkcd.com/license.html">CC BY-NC 2.5</a>.
+      </p>
+    </footer>
+  </main>
+</body>
+</html>

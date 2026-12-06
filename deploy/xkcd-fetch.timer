@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the xkcd-ranker fetch job every 6 hours
+
+[Timer]
+OnCalendar=*-*-* 00/6:00:00
+RandomizedDelaySec=10min
+Persistent=true
+Unit=xkcd-fetch.service
+
+[Install]
+WantedBy=timers.target

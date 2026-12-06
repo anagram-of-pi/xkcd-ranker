@@ -1,0 +1,17 @@
+[Unit]
+Description=Back up the xkcd-ranker SQLite database
+
+[Service]
+Type=oneshot
+User=xkcd
+Group=xkcd
+WorkingDirectory=/opt/xkcd-ranker
+ExecStart=/opt/xkcd-ranker/xkcd-ranker backup -config /etc/xkcd-ranker/config.json
+ExecStartPost=/usr/bin/find /var/lib/xkcd-ranker -maxdepth 1 -type f -name "backup-*.db" -mtime +30 -delete
+TimeoutStartSec=10min
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/xkcd-ranker /var/log/xkcd-ranker

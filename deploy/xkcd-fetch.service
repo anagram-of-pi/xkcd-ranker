@@ -1,0 +1,23 @@
+[Unit]
+Description=xkcd-ranker comic metadata fetch
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=xkcd
+Group=xkcd
+WorkingDirectory=/opt/xkcd-ranker
+RuntimeDirectory=xkcd-ranker
+RuntimeDirectoryMode=0750
+ExecStart=/usr/bin/flock -n /run/xkcd-ranker/fetch.lock /opt/xkcd-ranker/xkcd-ranker fetch -config /etc/xkcd-ranker/config.json
+TimeoutStartSec=2h
+Nice=10
+IOSchedulingClass=best-effort
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/xkcd-ranker /var/log/xkcd-ranker
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX

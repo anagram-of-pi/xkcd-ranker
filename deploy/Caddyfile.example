@@ -1,0 +1,33 @@
+# Add this block to your existing Caddyfile.
+# The dashboard forwards this domain to :8082. Change the port only if yours differs.
+# Do not replace the other site blocks in your Caddyfile.
+
+:8082 {
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy same-origin
+		X-Frame-Options DENY
+	}
+
+	@assets path /css/* /js/*
+	header @assets Cache-Control "public, max-age=3600"
+
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8090
+	}
+
+	handle /healthz {
+		reverse_proxy 127.0.0.1:8090
+	}
+
+	handle {
+		root * /opt/xkcd-ranker/web
+		file_server
+	}
+
+	log {
+		format json
+	}
+}
