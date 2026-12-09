@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"log/slog"
+	"mime"
 	"net/http"
 	"os"
 	"runtime/debug"
@@ -22,6 +23,7 @@ type Server struct {
 }
 
 func New(cfg config.Config, st *store.Store, log *slog.Logger) *Server {
+	_ = mime.AddExtensionType(".webmanifest", "application/manifest+json")
 	s := &Server{
 		cfg:     cfg,
 		store:   st,

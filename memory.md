@@ -45,12 +45,13 @@ The hosted domain is `xkcd-voting.anagram-of-pi.hackclub.app`.
 
 ## Site owner preferences and constraints
 
-- The site owner writes the public README, the main UI, UI copy, and public AI disclosure.
-- The site owner owns the HTML/CSS and will replace or rewrite the provided scaffold.
-- The site owner is fine with AI writing part of the matchup JS, but will edit it.
+- The site owner owns the public README, public AI disclosure, visual direction, UI copy,
+  and final approval.
+- The site owner supplied a detailed visual spec and reference screenshots. AI implemented
+  the production HTML/CSS/JS from that spec; the owner will review and edit.
 - The site owner wants a basic HTML/CSS/JS structure and easy local live testing.
-- The leaderboard/stats page may be AI-generated later, after the main UI exists, so it can
-  match the site owner's style. Do not build that page before the main UI is done.
+- The leaderboard shows the top 100 ranked comics from real votes, ordered by Elo. It must
+  not show placeholder rows or invented rankings.
 - The site owner does not want to learn Docker for this project.
 - The site owner has limited Linux administration experience. Give exact commands and
   explain what they do. Prefer systemd and Caddy over custom process managers.
@@ -222,21 +223,19 @@ Behavior:
 
 ## Frontend contract
 
-The site owner owns the final HTML/CSS. The provided scaffold is only a starting point.
+The production frontend lives in `web/`. It uses no framework and no build step.
 
-Required IDs for the matchup page:
+- `/` is the home page.
+- `/vote/` loads two comics and handles voting; `web/js/app.js`.
+- `/leaderboard/` loads the top 100 ranked comics from `/api/leaderboard`; `web/js/leaderboard.js`.
+- Shared theme toggle lives in `web/js/ui.js`.
+- Shared fonts are in `web/fonts/`; DM Sans is only for the `xkcd ranker` title, Nunito for
+  everything else.
+- SEO and PWA files are `robots.txt`, `sitemap.xml`, `site.webmanifest`, `og.png`, and the
+  favicon set.
 
-- `comic1`, `comic1-img`, `comic1-title`, `comic1-alt`, `comic1-vote`, `comic1-explain`
-- `comic2`, `comic2-img`, `comic2-title`, `comic2-alt`, `comic2-vote`, `comic2-explain`
-- `status`
-- `app`
-
-The JS reads `data-comic-id` from each figure. The API includes `explain_url`, which is
-`https://www.explainxkcd.com/wiki/index.php/{num}`.
-
-The site owner is fine with AI writing some of the matchup JS, but will edit it. The
-leaderboard/stats page and its JS come later, after the main UI exists, so the AI can
-match the site owner's style.
+Matchup page IDs use the `comic-left-*` and `comic-right-*` pattern. The API includes
+`explain_url`, which is `https://www.explainxkcd.com/wiki/index.php/{num}`.
 
 The public UI must include attribution to xkcd and a link to the license. xkcd is
 CC BY-NC 2.5. The site must remain non-commercial.
@@ -327,8 +326,8 @@ Human-made:
 
 - Project idea, product decisions, and final approval of important choices.
 - Public README and public AI disclosure.
-- Final main UI HTML/CSS and UI copy.
-- Review and editing of AI-generated JS.
+- UI visual direction, layout spec, copy, and reference concepts.
+- Review and editing of AI-generated UI and JS.
 - Server decisions and final deployment choices.
 
 AI-generated or AI-assisted:
@@ -336,19 +335,19 @@ AI-generated or AI-assisted:
 - Planning and architecture discussion.
 - Go backend, database schema, fetch job, stats calculations.
 - Deployment scripts, systemd units, Caddy example.
-- Basic HTML/CSS/JS scaffold, explicitly requested as a starting point.
+- Production frontend HTML/CSS/JS, leaderboard data UI, SEO files, favicon/OG assets,
+  and font integration, implemented from the owner's detailed visual spec.
 - Internal `memory.md`, `TECHNICAL.md`, and the human task checklist.
-- Future leaderboard/stats page and its JS, after the main UI exists.
 
 Rules:
 
 - Do not write the public README or public AI disclosure for the owner.
-- Do not write polished user-facing UI copy. The owner writes that.
-- Keep API errors machine-readable; the owner writes the friendly frontend messages.
+- Use the owner's UI copy and written visual spec; do not invent product copy.
+- Keep API errors machine-readable; friendly UI messages can be edited by the owner.
 - Mark AI-assisted commits with an `Assisted-by:` trailer when appropriate.
 - Update this ledger when the split changes.
 
-## Verification (2026-12-05)
+## Verification (2026-12-06)
 
 - `go test ./...`, `go vet ./...`, and `go test -race ./...` pass.
 - Both `linux/amd64` and `linux/arm64` static builds succeed.
@@ -362,15 +361,30 @@ Rules:
   section.
 - The installer now restarts `xkcd-ranker.service` after installing a new binary, so
   redeploys actually run the new build.
+- The Caddy site block is live, the domain is healthy, and the archive fetch completed:
+  3,307 rankable comics, latest 3,333.
+- The production frontend was implemented from the owner's visual spec, deployed, and
+  checked against the live domain. HTML, CSS, and JS validation pass; browser checks cover
+  desktop, mobile, 320px, light theme, waiting state, vote submission, and initial/vote
+  error states using a mock API. A live read-only check confirmed fonts, real xkcd images,
+  API pairing, no console errors, and no horizontal overflow. Axe found no WCAG 2.1/2.2 A
+  or AA violations on home, vote, or leaderboard in either theme, including mobile vote;
+  keyboard focus is visible, internal links return 200, and manifest icons and the OG image
+  have the declared dimensions.
+- The leaderboard loads 100 real ranked comics, highlights the top three, includes a home
+  link and retryable/empty states, and has no overflow at 1440, 390, or 320 pixels. The
+  live post-deploy check confirmed the real leaderboard API, images, theme toggle, focus
+  order, and zero console errors.
+- The HOME and theme controls share the same corner insets on vote and leaderboard pages.
+  The waiting overlay is fully opaque in both themes. Vote explain links were given
+  accessible names that include their visible text.
+- Caddy now caches `/fonts/*` and serves `/site.webmanifest` as
+  `application/manifest+json`.
 
 ## Open items
 
-- Add the new Caddy site block and reload Caddy.
-- Deploy the `amd64` build and run the installer.
-- Run the first archive fetch and verify the domain end to end.
-- Build the main UI and decide how much of the matchup JS the owner rewrites.
+- Have the owner review the UI against the reference screenshots.
 - Refine the public README and AI disclosure before publishing.
-- Later: leaderboard/stats page matching the main UI.
 - Later: Bradley-Terry if it proves more interesting than Elo.
 - Later: optional Turnstile if abuse appears.
 - Later: optional local image cache if hotlinking becomes unreliable.

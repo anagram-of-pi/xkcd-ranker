@@ -11,8 +11,11 @@
 		X-Frame-Options DENY
 	}
 
-	@assets path /css/* /js/*
+	@assets path /css/* /js/* /fonts/*
 	header @assets Cache-Control "public, max-age=3600"
+
+	@manifest path /site.webmanifest
+	header @manifest Content-Type "application/manifest+json"
 
 	handle /api/* {
 		reverse_proxy 127.0.0.1:8090

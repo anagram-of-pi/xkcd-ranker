@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://xkcd-voting.anagram-of-pi.hackclub.app/sitemap.xml

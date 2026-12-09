@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vote — xkcd ranker</title>
+  <meta name="description" content="Pick your favorite of two xkcd comics. Every vote helps rank the best comics.">
+  <meta name="theme-color" content="#121212" id="theme-color">
+  <meta name="color-scheme" content="dark light">
+  <meta name="application-name" content="xkcd ranker">
+  <meta name="apple-mobile-web-app-title" content="xkcd ranker">
+  <link rel="canonical" href="https://xkcd-voting.anagram-of-pi.hackclub.app/vote/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="xkcd ranker">
+  <meta property="og:title" content="Vote — xkcd ranker">
+  <meta property="og:description" content="Pick your favorite of two xkcd comics. Every vote helps rank the best comics.">
+  <meta property="og:url" content="https://xkcd-voting.anagram-of-pi.hackclub.app/vote/">
+  <meta property="og:image" content="https://xkcd-voting.anagram-of-pi.hackclub.app/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="xkcd ranker on a dark background with gold text">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vote — xkcd ranker">
+  <meta name="twitter:description" content="Pick your favorite of two xkcd comics. Every vote helps rank the best comics.">
+  <meta name="twitter:image" content="https://xkcd-voting.anagram-of-pi.hackclub.app/og.png">
+  <meta name="twitter:image:alt" content="xkcd ranker on a dark background with gold text">
+  <link rel="preload" href="/fonts/DMSans-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/fonts/Nunito-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/css/style.css?v=3">
+  <script>
+    (() => {
+      document.documentElement.classList.add("js");
+      try {
+        if (localStorage.getItem("xkcd-theme") === "light") {
+          document.documentElement.dataset.theme = "light";
+        }
+      } catch {}
+    })();
+  </script>
+  <script src="/js/ui.js" defer></script>
+  <script src="/js/app.js?v=2" defer></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Vote — xkcd ranker",
+      "url": "https://xkcd-voting.anagram-of-pi.hackclub.app/vote/",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "xkcd ranker",
+        "url": "https://xkcd-voting.anagram-of-pi.hackclub.app/"
+      },
+      "inLanguage": "en"
+    }
+  </script>
+</head>
+<body class="page page--vote">
+  <a class="home-link" href="/">HOME</a>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">LIGHT</button>
+
+  <header class="vote-header">
+    <h1 class="brand">xkcd ranker</h1>
+  </header>
+
+  <main class="vote-main">
+    <div class="vote-grid" id="vote-grid" aria-busy="true">
+      <article class="comic-card" id="comic-left" data-side="left">
+        <p class="comic-num" id="comic-left-num"></p>
+        <h2 class="comic-title" id="comic-left-title">Loading comic</h2>
+        <a class="comic-image-link" id="comic-left-link" href="https://xkcd.com/" target="_blank" rel="noopener" aria-label="Open comic on xkcd">
+          <span class="comic-image">
+            <img id="comic-left-img" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" decoding="async">
+          </span>
+        </a>
+        <p class="comic-alt" id="comic-left-alt"></p>
+        <button class="vote-button" id="comic-left-vote" type="button" disabled>VOTE</button>
+        <a class="explain-link" id="comic-left-explain" href="https://www.explainxkcd.com/" target="_blank" rel="noopener">explain xkcd</a>
+      </article>
+
+      <article class="comic-card" id="comic-right" data-side="right">
+        <p class="comic-num" id="comic-right-num"></p>
+        <h2 class="comic-title" id="comic-right-title">Loading comic</h2>
+        <a class="comic-image-link" id="comic-right-link" href="https://xkcd.com/" target="_blank" rel="noopener" aria-label="Open comic on xkcd">
+          <span class="comic-image">
+            <img id="comic-right-img" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" decoding="async">
+          </span>
+        </a>
+        <p class="comic-alt" id="comic-right-alt"></p>
+        <button class="vote-button" id="comic-right-vote" type="button" disabled>VOTE</button>
+        <a class="explain-link" id="comic-right-explain" href="https://www.explainxkcd.com/" target="_blank" rel="noopener">explain xkcd</a>
+      </article>
+    </div>
+
+    <section class="error-panel" id="error-panel" hidden>
+      <h2 id="error-title">Something went wrong</h2>
+      <p id="error-message">The next pair could not be loaded.</p>
+      <button class="button" id="retry-button" type="button">TRY AGAIN</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Comics from <a href="https://xkcd.com/" target="_blank" rel="noopener">xkcd</a>, licensed <a href="https://creativecommons.org/licenses/by-nc/2.5/" target="_blank" rel="noopener">CC BY-NC 2.5</a>.</p>
+  </footer>
+
+  <div class="waiting-overlay" data-waiting aria-hidden="true"></div>
+  <p class="sr-only" id="live-status" role="status" aria-live="polite"></p>
+  <noscript>
+    <p class="noscript">JavaScript is required to load and vote on comics.</p>
+  </noscript>
+</body>
+</html>

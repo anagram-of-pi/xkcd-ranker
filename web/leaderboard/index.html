@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leaderboard — xkcd ranker</title>
+  <meta name="description" content="See the top-ranked xkcd comics, ordered by community votes and Elo ratings.">
+  <meta name="theme-color" content="#121212" id="theme-color">
+  <meta name="color-scheme" content="dark light">
+  <meta name="application-name" content="xkcd ranker">
+  <meta name="apple-mobile-web-app-title" content="xkcd ranker">
+  <link rel="canonical" href="https://xkcd-voting.anagram-of-pi.hackclub.app/leaderboard/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="xkcd ranker">
+  <meta property="og:title" content="Leaderboard — xkcd ranker">
+  <meta property="og:description" content="See the top-ranked xkcd comics, ordered by community votes and Elo ratings.">
+  <meta property="og:url" content="https://xkcd-voting.anagram-of-pi.hackclub.app/leaderboard/">
+  <meta property="og:image" content="https://xkcd-voting.anagram-of-pi.hackclub.app/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="xkcd ranker on a dark background with gold text">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Leaderboard — xkcd ranker">
+  <meta name="twitter:description" content="See the top-ranked xkcd comics, ordered by community votes and Elo ratings.">
+  <meta name="twitter:image" content="https://xkcd-voting.anagram-of-pi.hackclub.app/og.png">
+  <meta name="twitter:image:alt" content="xkcd ranker on a dark background with gold text">
+  <link rel="preload" href="/fonts/DMSans-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/fonts/Nunito-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="prefetch" href="/vote/">
+  <link rel="stylesheet" href="/css/style.css?v=3">
+  <script>
+    (() => {
+      document.documentElement.classList.add("js");
+      try {
+        if (localStorage.getItem("xkcd-theme") === "light") {
+          document.documentElement.dataset.theme = "light";
+        }
+      } catch {}
+    })();
+  </script>
+  <script src="/js/ui.js" defer></script>
+  <script src="/js/leaderboard.js" defer></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Leaderboard — xkcd ranker",
+      "url": "https://xkcd-voting.anagram-of-pi.hackclub.app/leaderboard/",
+      "description": "See the top-ranked xkcd comics, ordered by community votes and Elo ratings.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "xkcd ranker",
+        "url": "https://xkcd-voting.anagram-of-pi.hackclub.app/"
+      },
+      "inLanguage": "en"
+    }
+  </script>
+</head>
+<body class="page page--leaderboard">
+  <a class="home-link" href="/">HOME</a>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">LIGHT</button>
+
+  <header class="leaderboard-header">
+    <h1 class="brand">xkcd ranker</h1>
+    <h2 class="leaderboard-title" id="leaderboard-title">LEADERBOARD</h2>
+  </header>
+
+  <main class="leaderboard-main">
+    <div class="leaderboard-intro">
+      <p class="leaderboard-summary" id="leaderboard-summary">Loading rankings&hellip;</p>
+      <a class="button button--compact" href="/vote/">START VOTING</a>
+    </div>
+
+    <section class="leaderboard-panel" id="leaderboard-content" aria-labelledby="leaderboard-title" aria-busy="true">
+      <p class="leaderboard-status" id="leaderboard-status">Loading rankings&hellip;</p>
+    </section>
+
+    <p class="leaderboard-note">Every vote updates the ratings. More games make a ranking more reliable.</p>
+  </main>
+
+  <footer class="site-footer">
+    <p>Comics from <a href="https://xkcd.com/" target="_blank" rel="noopener">xkcd</a>, licensed <a href="https://creativecommons.org/licenses/by-nc/2.5/" target="_blank" rel="noopener">CC BY-NC 2.5</a>.</p>
+  </footer>
+
+  <p class="sr-only" id="leaderboard-live" role="status" aria-live="polite"></p>
+  <noscript>
+    <p class="noscript">JavaScript is required to load the leaderboard.</p>
+  </noscript>
+</body>
+</html>

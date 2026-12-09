@@ -64,6 +64,26 @@ failed comic in the middle is not missed forever.
 Interactive comics and the 404 comic are stored but marked unrankable. The check is:
 missing image, image URL ending in `/`, non-empty `extra_parts`, or comic number 404.
 
+## Frontend
+
+The UI is plain HTML, CSS, and JavaScript in `web/`, with no build step.
+
+- `/` is the home page.
+- `/vote/` fetches pairs and submits votes.
+- `/leaderboard/` fetches the top 100 ranked comics and renders them with
+  `web/js/leaderboard.js`.
+- Shared styling is in `web/css/style.css`; the theme toggle is in `web/js/ui.js`.
+- DM Sans is used only for the site title; Nunito is used everywhere else.
+- Dark mode is the default. The light-mode preference is stored in `localStorage`.
+- SEO and PWA files are `robots.txt`, `sitemap.xml`, `site.webmanifest`, `og.png`, and the
+  favicon files. Keep the web manifest served as `application/manifest+json`.
+
+The vote page preloads both comic images, covers pair changes with an opaque fading
+overlay, and shows a retryable error panel instead of leaving the user faded out. The
+leaderboard highlights the top three comics and includes empty, loading, and retryable
+error states. Cross-document view transitions are used where supported and disabled by
+reduced-motion preferences.
+
 ## Local development
 
 ```sh
@@ -153,7 +173,8 @@ restarts the web service, and enables the fetch and backup timers. Daily backups
 `/var/lib/xkcd-ranker`; files older than 30 days are removed.
 
 The hosting dashboard forwards the domain to port `8082`. Add the block from
-`deploy/Caddyfile.example` to the existing Caddyfile. Validate and reload:
+`deploy/Caddyfile.example` to the existing Caddyfile. It caches CSS, JS, and fonts and
+sets the correct MIME type for `site.webmanifest`. Validate and reload:
 
 ```sh
 caddy validate --config /etc/caddy/Caddyfile
@@ -174,7 +195,7 @@ a visible link back to xkcd. The site must stay non-commercial.
 
 ## AI involvement
 
-The site owner wrote the public README, the final UI, and the public AI disclosure. The Go
-backend, fetch job, deployment files, basic web scaffold, and these technical notes were
-AI-generated under the site owner's direction. The leaderboard/stats page will be built
-later to match the site owner's UI.
+The site owner wrote the public README and public AI disclosure, set the visual direction,
+provided the UI copy and reference concepts, and owns final approval. The Go backend, fetch
+job, deployment files, production frontend, leaderboard data UI, SEO assets, and these
+technical notes were AI-generated under the site owner's direction and detailed UI spec.

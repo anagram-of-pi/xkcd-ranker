@@ -16,8 +16,8 @@ Anyone can vote by choosing between two randomly chosen comics. This vote gets r
 > 
 > I don't like to use LLMs to code projects, but I don't have time right now to make this myself and I just wanted to get it out there.
 > 
-> I have tried to clearly mark what was AI and what was myself. 
-> Generally, I avoid any user interactions to be dictated by an LLM. The front end and README are my own.
+> I have tried to clearly mark what was AI and what was myself. However, for this project, sadly pretty much the only thing I can claim is this README.
+> Generally, I avoid any user interactions to be dictated by an LLM. Unfortunately, I did not have time to make the frontend myself, like I was planning to. Instead, I gave the reference images/mockup I would have used myself to the LLM. That means that it looks pretty similar to how I would have done it as it was my design, but I did not implement it myself as I was planning to.
 > I came up with the idea, and I like to think that I understand most of what is going on, although for this project that mostly only extends to a high level understanding of the technology being used and the methods, not the actual code. Most decisions and all important ones were at the very least run past myself.
 
 An in depth technical explanation of the written by the LLM as it wrote the code can be found [here](./TECHNICAL.md) if you are interested.
